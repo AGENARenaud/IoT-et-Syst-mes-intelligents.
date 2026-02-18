@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot - IUS</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; display: flex; justify-content: center; padding: 20px; }
+    #chatbox { width: 450px; height: 400px; border: 1px solid #ccc; border-radius: 10px; padding: 10px; background: #fff; overflow-y: auto; }
+    .message { margin: 8px 0; padding: 10px; border-radius: 15px; max-width: 70%; display: inline-block; }
+    .user { background: #d1e7dd; float: right; clear: both; }
+    .bot { background: #e2e3e5; float: left; clear: both; }
+    #userInput { width: 350px; padding: 8px; border-radius: 8px; border: 1px solid #ccc; }
+    button { padding: 8px 12px; border: none; border-radius: 8px; background: #007bff; color: white; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div>
+    <h2>Chatbot Administration IUS</h2>
+    <div id="chatbox"></div>
+    <input type="text" id="userInput" placeholder="Écris ton message...">
+    <button onclick="sendMessage()">Envoyer</button>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim();
+      if (message === "") return;
+
+      appendMessage("Utilisateur", message, "user");
+
+      // Simulation de délai de 5 secondes avant la réponse
+      setTimeout(() => {
+        let response = getResponse(message);
+        appendMessage("Secrétariat IUS", response, "bot");
+      }, 5000);
+
+      input.value = "";
+    }
+
+    function appendMessage(sender, text, type) {
+      const chatbox = document.getElementById("chatbox");
+      const div = document.createElement("div");
+      div.className = "message " + type;
+      div.innerHTML = "<strong>" + sender + ":</strong> " + text;
+      chatbox.appendChild(div);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function getResponse(message) {
+      message = message.toLowerCase();
+
+      if (message.includes("bonjour")) {
+        return "Bonjour ! Bienvenue à l’Institut Universitaire des Sciences. Comment puis-je vous aider ?";
+      } else if (message.includes("inscription")) {
+        return "Pour vous inscrire, vous devez fournir vos documents académiques et payer les frais de traitement.";
+      } else if (message.includes("horaire")) {
+        return "Les horaires des cours sont disponibles sur votre espace étudiant via le portail IUS.";
+      } else if (message.includes("semestre")) {
+        return "Le semestre 1 commence en octobre et se termine en janvier, le semestre 2 de février à juin.";
+      } else if (message.includes("résultats")) {
+        return "Les notes sont disponibles sur la plateforme étudiante. Connectez-vous avec votre adresse institutionnelle.";
+      } else if (message.includes("contact")) {
+        return "Vous pouvez contacter le secrétariat par email à administration@ius.education ou par téléphone.";
+      } else if (message.includes("bourse")) {
+        return "Les bourses d’excellence sont attribuées selon vos résultats académiques (moyenne ≥ 70).";
+      } else if (message.includes("logement")) {
+        return "Actuellement, l’IUS n’a pas de campus résidentiel, mais des projets sont en cours.";
+      } else if (message.includes("bibliothèque")) {
+        return "La bibliothèque numérique IUSDIGITAL est ouverte 24h/24 pour tous les étudiants.";
+      } else if (message.includes("professeur")) {
+        return "Vous pouvez contacter vos professeurs par email institutionnel. Réponse sous 24 à 48h.";
+      } else if (message.includes("paiement")) {
+        return "Les paiements se font via BUH, UNIBANK, PayPal ou dans les antennes de l’IUS.";
+      } else if (message.includes("merci")) {
+        return "Avec plaisir ! N’hésitez pas si vous avez d’autres questions.";
+      } else if (message.includes("au revoir")) {
+        return "Au revoir ! Bonne continuation dans vos études.";
+      } else {
+        return "Je suis le chatbot de l’IUS. Posez-moi vos questions sur l’inscription, les horaires, les semestres, les bourses, la bibliothèque ou les paiements.";
+      }
+    }
+  </script>
+</body>
+</html>
